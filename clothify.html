@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clothify - Kalkulus Integral Pakaian</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="login-screen" class="login-overlay active">
+        <div class="login-card">
+            <div class="logo" style="justify-content: center; margin-bottom: 20px;">
+                <i class="fa-solid fa-layer-group"></i>
+                <h2 style="color: var(--navy);">Clothify.</h2>
+            </div>
+            <h3 style="text-align: center; color: var(--text-main); margin-bottom: 20px;">Selamat Datang!</h3>
+            <div class="input-group">
+                <label>Nama Pengguna</label>
+                <input type="text" id="username-input" placeholder="Masukkan nama Anda...">
+            </div>
+            <button class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 20px;" onclick="handleLogin()">Masuk ke Aplikasi</button>
+        </div>
+    </div>
+
+    <div class="app-container" id="main-app" style="display: none;">
+        <aside class="sidebar collapsed" id="main-sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-layer-group"></i>
+                <h2>Clothify.</h2>
+            </div>
+            <nav class="menu">
+                <a href="#" class="menu-item active" onclick="showView('dashboard', this)" id="nav-dashboard">
+                    <i class="fa-solid fa-house"></i> Dashboard
+                </a>
+                <a href="#" class="menu-item" onclick="showView('history-view', this)">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Penggunaan
+                </a>
+                <a href="#" class="menu-item" onclick="showView('about-info', this)">
+                    <i class="fa-solid fa-circle-info"></i> Informasi Project
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Project Kalkulus Integral</p>
+                <button class="btn btn-outline" style="width: 100%; margin-top: 10px; font-size: 0.8rem; padding: 5px;" onclick="handleLogout()">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="toggle-btn" onclick="toggleSidebar()" title="Sembunyikan/Tampilkan Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h1 id="page-title">Dashboard</h1>
+                        <p class="subtitle" id="user-greeting">Estimasi Material & Efisiensi Pola Berbasis Integral</p>
+                    </div>
+                </div>
+                <div class="header-right" style="display: flex; gap: 15px; align-items: center;">
+                    <button class="theme-btn" onclick="toggleTheme()" title="Ubah Mode Tampilan">
+                        <i class="fa-solid fa-moon" id="theme-icon"></i>
+                    </button>
+                    <button class="guide-btn" onclick="openGuide()" title="Panduan Penggunaan">
+                        <i class="fa-solid fa-info"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-area">
+                
+                <div id="dashboard" class="view active">
+                    <div class="card welcome-card gradient-bg">
+                        <div>
+                            <h2>Mulai Perhitungan Geometri Pakaian Anda</h2>
+                            <p>Hitung estimasi luas material dan efisiensi pola dengan presisi matematis.</p>
+                            <button class="btn btn-light mt-3" onclick="openInputForm()">+ Buat Desain Baru</button>
+                        </div>
+                        <i class="fa-solid fa-calculator watermark-icon"></i>
+                    </div>
+                    
+                    <div class="card mt-4">
+                        <h3 class="section-title">Ringkasan Riwayat </h3>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;"></p>
+                        <div class="history-container" id="dashboard-history-list">
+                            </div>
+                    </div>
+                </div>
+
+                <div id="input-form" class="view">
+                    <div class="card">
+                        <h3 class="section-title"><i class="fa-solid fa-ruler-combined"></i> Input Dimensi (cm)</h3>
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label>Lebar Bahu</label>
+                                <input type="number" id="val-bahu" placeholder="Contoh: 44">
+                            </div>
+                            <div class="input-group">
+                                <label>Lingkar Dada</label>
+                                <input type="number" id="val-dada" placeholder="Contoh: 95">
+                            </div>
+                            <div class="input-group">
+                                <label>Panjang Lengan</label>
+                                <input type="number" id="val-lengan" placeholder="Contoh: 24">
+                            </div>
+                            <div class="input-group">
+                                <label>Panjang Baju</label>
+                                <input type="number" id="val-panjang" placeholder="Contoh: 72">
+                            </div>
+                        </div>
+                        
+                        <div class="input-group mt-3">
+                            <label>Jenis Pakaian</label>
+                            <div class="select-wrapper">
+                                <select id="val-jenis">
+                                    <option value="kemeja">Kemeja</option>
+                                    <option value="kaos">Kaos</option>
+                                    <option value="jas">Jas</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons mt-4">
+                            <button class="btn btn-primary" onclick="generateDesign()"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Desain</button>
+                            <button class="btn btn-outline" onclick="document.getElementById('nav-dashboard').click()">Batal</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="history-view" class="view">
+                    <div class="card">
+                        <h3 class="section-title"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Penggunaan Lengkap</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">Pilih salah satu riwayat di bawah ini untuk melihat detail perhitungan dan visualisasi gambar 2D-nya.</p>
+                        <div class="history-container" id="full-history-list">
+                            </div>
+                    </div>
+                </div>
+
+                <div id="result" class="view">
+                    <div class="result-layout">
+                        <div class="card visual-card">
+                            <h3 class="section-title">Visualisasi Realistis</h3>
+                            <div class="canvas-wrapper">
+                                <canvas id="clothCanvas" width="400" height="500"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="card detail-card">
+                            <h3 class="section-title">Hasil Kalkulus Integral</h3>
+                            <div class="formula-box">
+                                <p class="text-sm">Formula Integral Luas Kurva:</p>
+                                <div class="math-eq">
+                                    L<sub>total</sub> = 2 &int;<sub>0</sub><sup>P<sub>baju</sub></sup> f(x) dx + 2 &int;<sub>0</sub><sup>P<sub>lengan</sub></sup> g(y) dy
+                                </div>
+                            </div>
+
+                            <div class="data-table">
+                                <div class="data-row"><span class="label">Jenis Pakaian</span><strong id="res-jenis">-</strong></div>
+                                <div class="data-row"><span class="label">Luas Pola Badan</span><span id="res-badan">-</span></div>
+                                <div class="data-row"><span class="label">Luas Pola Lengan</span><span id="res-lengan">-</span></div>
+                                <div class="data-row highlight-row"><span class="label">Total Luas Daerah (Kain)</span><strong id="res-total" class="text-gradient">-</strong></div>
+                                <div class="data-row"><span class="label">Estimasi P. Kain (L=150cm)</span><strong id="res-panjangkain">-</strong></div>
+                                <div class="data-row"><span class="label">Estimasi Sisa (Limbah)</span><span id="res-sisa">-</span></div>
+                                <div class="data-row"><span class="label">Efisiensi Penggunaan</span><strong class="text-success" id="res-efisiensi">-</strong></div>
+                            </div>
+
+                            <div class="action-buttons mt-4" id="result-action-buttons">
+                                </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="about-info" class="view">
+                    <div class="card">
+                        <h3 class="section-title">Informasi Project Kalkulus</h3>
+                        
+                        <div class="info-section mt-4">
+                            <h4><i class="fa-solid fa-square-root-variable"></i> Pembahasan: Dimana Letak Kalkulusnya?</h4>
+                            <p>Pembuatan pola pakaian di dunia nyata tidak hanya sekadar persegi panjang, melainkan melibatkan garis lengkung (kurva), seperti pada bagian leher, lingkar lengan (kerung lengan), dan pinggang.</p>
+                            <p>Di sinilah <strong>Kalkulus Integral</strong> berperan. Integral Tentu digunakan untuk menghitung luas daerah tak beraturan yang dibatasi oleh kurva fungsi pakaian.</p>
+                            <ul>
+                                <li><strong>Integral Kurva Badan $\int f(x) dx$:</strong> Jika fungsi $f(x)$ memodelkan garis pinggir pakaian dari ketiak hingga ujung bawah (hem), maka luas setengah badan depan adalah daerah di bawah kurva $f(x)$. Dikali 4 (depan-kiri, depan-kanan, belakang-kiri, belakang-kanan) untuk mendapatkan luas total badan.</li>
+                                <li><strong>Integral Kerung Lengan $\int g(y) dy$:</strong> Lubang lengan adalah kurva lengkung. Untuk mencari berapa banyak kain yang terpotong (limbah) atau luas bidang lengan bajunya, kita mengintegralkan fungsi $g(y)$ yang membentuk kelengkungan tersebut terhadap sumbu-y.</li>
+                            </ul>
+                            <div class="formula-box" style="margin-top:15px;">
+                                <p>Dalam aplikasi ini, algoritma yang berjalan di belakang layar mengasumsikan pendekatan luasan Riemann dari input dimensi Anda untuk menghasilkan estimasi yang sangat mendekati penggunaan kain penjahit profesional.</p>
+                            </div>
+                        </div>
+
+                        <div class="info-section mt-4">
+                            <h4><i class="fa-solid fa-star"></i> Fitur Website</h4>
+                            <ul>
+                                <li><strong>Input Geometri Dinamis & Akurat.</strong></li>
+                                <li><strong>Visualisasi Canvas 2D:</strong> Render dinamis sesuai ukuran dengan shading realistis.</li>
+                                <li><strong>Dark Mode & Local Storage:</strong> Menyimpan riwayat agar tidak hilang.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="guideModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-book-open" style="color: var(--primary);"></i> Panduan Penggunaan</h2>
+                <button class="close-btn" onclick="closeGuide()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <ol>
+                    <li>Pilih tombol <strong>+ Buat Desain Baru</strong> di halaman Dashboard.</li>
+                    <li>Masukkan ukuran dimensi yang dibutuhkan dalam satuan <strong>Sentimeter (cm)</strong>.</li>
+                    <li>Pilih jenis pakaian (Kemeja, Kaos, atau Jas).</li>
+                    <li>Klik tombol <strong>Generate Desain</strong>. Sistem akan menghitung kalkulus integral luas kain.</li>
+                    <li>Lihat hasil visualisasi proporsional dan data efisiensi di halaman hasil, lalu klik <strong>Simpan Hasil</strong>.</li>
+                    <li>Buka menu <strong>Riwayat Penggunaan</strong> di sidebar kiri untuk melihat kembali detail gambar dan hitungannya.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
